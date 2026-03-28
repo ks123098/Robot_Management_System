@@ -1,0 +1,204 @@
+name: "Warehouse Map 1"
+description: "Main warehouse facility layout"
+dimensions:
+  width: 50.0  # meters
+  height: 40.0  # meters
+  resolution: 0.05  # meters per pixel
+
+zones:
+  - id: "zone-warehouse"
+    name: "Warehouse Storage"
+    type: "Storage"
+    color: "#ecf0f1"
+    max_speed: 2.0
+    restricted: false
+    polygon:
+      - [5, 5]
+      - [25, 5]
+      - [25, 25]
+      - [5, 25]
+
+  - id: "zone-loading"
+    name: "Loading Dock"
+    type: "LoadingDock"
+    color: "#f39c12"
+    max_speed: 1.5
+    restricted: false
+    polygon:
+      - [30, 10]
+      - [45, 10]
+      - [45, 20]
+      - [30, 20]
+
+  - id: "zone-restricted"
+    name: "Restricted Area"
+    type: "Restricted"
+    color: "#e74c3c"
+    max_speed: 0.5
+    restricted: true
+    polygon:
+      - [35, 5]
+      - [45, 5]
+      - [45, 10]
+      - [35, 10]
+
+  - id: "zone-charging"
+    name: "Charging Station Area"
+    type: "Charging"
+    color: "#27ae60"
+    max_speed: 0.5
+    restricted: false
+    polygon:
+      - [5, 30]
+      - [10, 30]
+      - [10, 35]
+      - [5, 35]
+
+waypoints:
+  # Warehouse waypoints
+  - id: "wp-001"
+    name: "Warehouse Entry"
+    x: 8.0
+    y: 8.0
+    orientation: 0.0
+    zone_id: "zone-warehouse"
+    
+  - id: "wp-002"
+    name: "Storage A1"
+    x: 12.0
+    y: 10.0
+    orientation: 90.0
+    zone_id: "zone-warehouse"
+    
+  - id: "wp-003"
+    name: "Storage A2"
+    x: 15.0
+    y: 10.0
+    orientation: 90.0
+    zone_id: "zone-warehouse"
+    
+  - id: "wp-004"
+    name: "Storage B1"
+    x: 12.0
+    y: 15.0
+    orientation: 180.0
+    zone_id: "zone-warehouse"
+    
+  - id: "wp-005"
+    name: "Storage B2"
+    x: 18.0
+    y: 15.0
+    orientation: 180.0
+    zone_id: "zone-warehouse"
+    
+  - id: "wp-006"
+    name: "Warehouse Exit"
+    x: 22.0
+    y: 20.0
+    orientation: 0.0
+    zone_id: "zone-warehouse"
+
+  # Loading dock waypoints
+  - id: "wp-007"
+    name: "Loading Bay 1"
+    x: 33.0
+    y: 12.0
+    orientation: 270.0
+    zone_id: "zone-loading"
+    
+  - id: "wp-008"
+    name: "Loading Bay 2"
+    x: 38.0
+    y: 12.0
+    orientation: 270.0
+    zone_id: "zone-loading"
+    
+  - id: "wp-009"
+    name: "Loading Bay 3"
+    x: 42.0
+    y: 15.0
+    orientation: 270.0
+    zone_id: "zone-loading"
+
+  # Charging stations
+  - id: "wp-010"
+    name: "Charging Point 1"
+    x: 7.0
+    y: 32.0
+    orientation: 180.0
+    zone_id: "zone-charging"
+    
+  - id: "wp-011"
+    name: "Charging Point 2"
+    x: 8.5
+    y: 33.0
+    orientation: 180.0
+    zone_id: "zone-charging"
+
+  # Corridor waypoints (connecting areas)
+  - id: "wp-012"
+    name: "Corridor 1"
+    x: 25.0
+    y: 12.0
+    orientation: 0.0
+    zone_id: null
+    
+  - id: "wp-013"
+    name: "Corridor 2"
+    x: 28.0
+    y: 15.0
+    orientation: 0.0
+    zone_id: null
+    
+  - id: "wp-014"
+    name: "Corridor 3"
+    x: 15.0
+    y: 25.0
+    orientation: 90.0
+    zone_id: null
+    
+  - id: "wp-015"
+    name: "Junction Main"
+    x: 20.0
+    y: 22.0
+    orientation: 45.0
+    zone_id: null
+
+charging_stations:
+  - id: "cs-001"
+    name: "Main Charging Station 1"
+    waypoint_id: "wp-010"
+    capacity: 2
+    
+  - id: "cs-002"
+    name: "Main Charging Station 2"
+    waypoint_id: "wp-011"
+    capacity: 1
+
+obstacles:
+  - name: "Rack A"
+    polygon:
+      - [10, 12]
+      - [14, 12]
+      - [14, 13]
+      - [10, 13]
+      
+  - name: "Rack B"
+    polygon:
+      - [16, 12]
+      - [20, 12]
+      - [20, 13]
+      - [16, 13]
+      
+  - name: "Storage Container"
+    polygon:
+      - [10, 17]
+      - [15, 17]
+      - [15, 19]
+      - [10, 19]
+
+metadata:
+  created_at: "2026-01-13"
+  version: "1.0"
+  coordinate_system: "cartesian"
+  origin: [0, 0]
