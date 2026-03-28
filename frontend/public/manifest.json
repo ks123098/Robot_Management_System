@@ -1,0 +1,34 @@
+{
+  "short_name": "Perka RMS",
+  "name": "Perka Robotics Management System",
+  "description": "Professional robot fleet management and live diagnostics platform.",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#050b14",
+  "background_color": "#050b14",
+  "orientation": "any",
+  "scope": "/",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ]
+}
